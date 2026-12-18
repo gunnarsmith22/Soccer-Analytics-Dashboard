@@ -27,7 +27,8 @@ def main():
 
     df = analysis.load_data(args.source)
     season = args.season or int(df["season"].max())
-    pd.set_option("display.width", 120)
+    pd.set_option("display.width", 160)
+    pd.set_option("display.max_columns", None)
 
     print(f"\n=== Top 10 Scorers ({season}) ===")
     print(analysis.top_players(df, season))

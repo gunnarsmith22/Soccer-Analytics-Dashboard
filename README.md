@@ -43,8 +43,8 @@ soccer-analytics-dashboard/
 
 ### 1. Install
 ```bash
-git clone https://github.com/<your-username>/soccer-analytics-dashboard.git
-cd soccer-analytics-dashboard
+git clone https://github.com/gunnarsmith22/Soccer-Analytics-Dashboard.git
+cd Soccer-Analytics-Dashboard
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -54,7 +54,7 @@ pip install -r requirements.txt
 ```bash
 python main.py
 ```
-This prints summary tables and saves charts to `/charts`.
+This prints summary tables and saves charts to `/charts`. To regenerate the sample data, run `python generate_sample_data.py`.
 
 ### 3. Run with PostgreSQL
 1. Create a database: `createdb soccer_db`

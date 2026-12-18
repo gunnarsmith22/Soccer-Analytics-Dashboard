@@ -1,9 +1,13 @@
 """Generates a FICTIONAL sample dataset (teams, players, stats) so the project
 runs out of the box. Swap the CSVs in /data for real data when you have it."""
 import random
+from pathlib import Path
+
 import pandas as pd
 
 random.seed(42)
+DATA_DIR = Path(__file__).resolve().parent / "data"
+DATA_DIR.mkdir(exist_ok=True)
 
 TEAMS = ["Riverside FC", "Northgate United", "Harbor City", "Sunvale Athletic", "Ironwood Rovers"]
 FIRST = ["Alex", "Marco", "Luis", "Sam", "Diego", "Jonas", "Ravi", "Tom", "Omar", "Felix",
@@ -46,7 +50,7 @@ for team_id in teams["team_id"]:
                           "yellow_cards": random.randint(0, 9)})
         pid += 1
 
-teams.to_csv("data/teams.csv", index=False)
-pd.DataFrame(players).to_csv("data/players.csv", index=False)
-pd.DataFrame(stats).to_csv("data/player_stats.csv", index=False)
+teams.to_csv(DATA_DIR / "teams.csv", index=False)
+pd.DataFrame(players).to_csv(DATA_DIR / "players.csv", index=False)
+pd.DataFrame(stats).to_csv(DATA_DIR / "player_stats.csv", index=False)
 print(f"Wrote {len(teams)} teams, {len(players)} players, {len(stats)} stat rows to /data")
